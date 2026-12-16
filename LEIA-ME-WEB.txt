@@ -1,0 +1,33 @@
+COMPARADOR DE ETIQUETAS SMT - APLICATIVO WEB
+
+Arquivos do projeto:
+- celular_etiquetas.html: interface responsiva para Android/iPhone
+- servidor_etiquetas.py: servidor web com OCR Python/Tesseract
+- Dockerfile e requirements_web.txt: implantacao em servidor Docker
+
+COMO TESTAR NO COMPUTADOR (Windows):
+1. Instale Python 3.10+ e Tesseract OCR com idioma eng.
+2. Adicione o Tesseract ao PATH.
+3. Execute: py -m pip install -r requirements_web.txt
+4. Execute: py servidor_etiquetas.py
+5. No computador, abra http://localhost:8765
+6. No celular, na mesma rede, abra http://IP_DO_COMPUTADOR:8765
+
+COMO PUBLICAR COMO SITE (COM TI):
+1. Escolha um servidor Linux, VM ou servico que execute containers Docker.
+2. Extraia o pacote e execute:
+   docker build -t comparador-etiquetas .
+   docker run --rm -p 8080:8080 -e PORT=8080 comparador-etiquetas
+3. Configure proxy reverso HTTPS e dominio corporativo no servidor.
+4. Configure autenticacao de usuarios, restricao de acesso, logs e
+   politica de retencao antes de disponibilizar fotos corporativas.
+5. Valide o acesso no celular usando a URL HTTPS fornecida pela TI.
+
+ATENCAO:
+- Este pacote NAO esta hospedado na internet; nao inclui URL publica.
+- Sem HTTPS e autenticacao, nao publique o servidor diretamente na internet.
+- Fotos sao enviadas ao servidor OCR; a aplicacao nao as grava em disco.
+- OCR e comparacao por ordem de linhas exigem revisao visual.
+- Codigos 1D/2D nao sao decodificados.
+- Use amostras de etiquetas com erros conhecidos para validar antes de
+  usar como criterio de liberacao da producao.
